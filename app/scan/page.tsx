@@ -115,6 +115,27 @@ export default async function ScanPage({
               </div>
             </div>
 
+            {(() => {
+              const ranked = report.checks
+                .filter((k) => k.status === "fail")
+                .sort((a, b) => b.weight - a.weight)
+                .slice(0, 5);
+              if (!ranked.length) return null;
+              return (
+                <section className="fixlist">
+                  <h2>Fix these first</h2>
+                  <ol>
+                    {ranked.map((k) => (
+                      <li key={k.id}>
+                        {k.title} <span className="mono">· weight {k.weight}</span>
+                        {k.fix ? <span> — {k.fix.text}</span> : null}
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              );
+            })()}
+
             {CATEGORY_META.map((cat) => {
               const score = report.categories.find((c) => c.id === cat.id)!;
               const rows = report.checks.filter((k) => k.category === cat.id);

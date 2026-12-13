@@ -1,8 +1,8 @@
 # ShipCheck
 
-**A pre-deploy gate for any website.** Point it at a URL and it runs 50 checks across six categories, returns a score out of 100, and tells you exactly which header, config line or tag fixes each failure.
+**A pre-deploy gate for any website.** Point it at a URL and it runs 49 checks across six categories, returns a score out of 100, and tells you exactly which header, config line or tag fixes each failure.
 
-Live: https://shipcheck.vercel.app
+Live: https://shipcheck-delta.vercel.app
 
 Built for **Rack It Up 2026** (Karma Enterprises × Rack'Em) under the **Developer Tools & Infra** theme, entirely inside the 48-hour window.
 
@@ -73,7 +73,7 @@ Node 20+. No environment variables, no API keys, no external services.
 
 ```bash
 # gate a deploy
-curl -fsS "https://shipcheck.vercel.app/api/scan?url=https://your-preview.app&min=80" > /dev/null \
+curl -fsS "https://shipcheck-delta.vercel.app/api/scan?url=https://your-preview.app&min=80" > /dev/null \
   || echo "deploy blocked: score under 80"
 ```
 
